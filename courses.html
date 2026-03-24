@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Courses</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css">
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+            integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"
+        >
+        <link rel="stylesheet" href="courses.css">
+    </head>
+    <body>
+        <header class="flex justify-between items-center px-7 pt-3 pb-4 bg-red-800">
+            <h1>
+                <a href="index.html">
+                    <span class="header-initial">T.</span>
+                    <span class="header-name ">Ramarozaka</span>
+                    <span class="header-subtitle block text-[8px]">consulant . teacher . dev</span>
+                </a>
+            </h1>
+            <nav class=" flex items-center">
+                <ul class="flex gap-8 list-none justify-center items-center">
+                    <li>
+                        <a href="index.html" class="nav-link">HOME</a>
+                    </li>
+                    <li>
+                        <a href="blog.html" class="nav-link">BLOG</a>
+                    </li>
+                    <li>
+                        <a href="courses.html" class="nav-link">COURSES</a>
+                    </li>
+                    <li>
+                        <a href="testimonials.html" class="nav-link">TESTIMONIALS</a>
+                    </li>
+                    <li>
+                        <a href="research.html" class="nav-link">RESEARCH</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="flex flex-row justify-between items-center">
+                <search class="flex items-center">
+                    <input type="text" placeholder="Search anything..." class="search-input">
+                </search>
+                <button>
+                    <i class="fa-solid fa-basket-shopping text-white text-2xl"></i>
+                </button>
+            </div>
+        </header>
+        <main>
+            <section class="bg-[#f9f6f1] h-[17rem] flex flex-col justify-center items-center py-[25px] gap-[9px]">
+                <p class="learning-label">LEARNING</p>
+                <h2 class="flex justify-center gap-3 font-dm-sans font-[700]">
+                    <span class="text-[300%] ">All</span>
+                    <span class="text-[300%] course-title-italic">courses</span>
+                </h2>
+                <p class="text-stone-500 font-dm-sans text-[70%] text-center font-[500]">
+                    Online and offline courses across development, translation, and
+                    <br>
+                    research. Find the one that fits your level and goals.
+                </p>
+            </section>
+            <section class="second-section">
+                <ul class="flex flex-row justify-between items-center bg-[#f9f6f1] pt-5 pb-5 pr-14 pl-14 mt-5 mb-5 ml-20 mr-20  rounded-xl">
+                    <li class="flex flex-col items-center justify-between ">
+                        <h3 class="font-dm-sans check-label">LANGUAGE</h3>
+                        <div class="flex flex-row items-center gap-3 p-3  w-fit">
+                            <input
+                                type="checkbox"
+                                id="lang-mg"
+                                class="lang-checkbox w-4 h-4 cursor-pointer accent-blue-500"
+                                onchange="handleLangChange('mg')"
+                                aria-label="Malagasy"
+                                title="Malagasy"
+                            >
+                            <label id="flag-mg" class="flex items-center gap-2 cursor-pointer text-sm">
+                                <span class="fi fi-mg"></span>
+                            </label>
+                            <input
+                                type="checkbox"
+                                id="lang-fr"
+                                class="lang-checkbox w-4 h-4 cursor-pointer accent-blue-500"
+                                onchange="handleLangChange('fr')"
+                            >
+                            <label id="flag-fr" class="flex items-center gap-2 cursor-pointer text-sm">
+                                <span class="fi fi-fr"></span>
+                            </label>
+                            <input
+                                type="checkbox"
+                                id="lang-en"
+                                class="lang-checkbox w-4 h-4 cursor-pointer accent-blue-500"
+                                onchange="handleLangChange('en')"
+                            >
+                            <label id="flag-en" class="flex items-center gap-2 cursor-pointer text-sm">
+                                <span class="fi fi-gb"></span>
+                            </label>
+                        </div>
+                    </li>
+                    <li class="flex flex-col items-left justify-between gap-2">
+                        <label for="tech-select" class="filter-label font-dm-sans check-label">TECHNOLOGY</label>
+                        <select
+                            name="filter-select"
+                            id="tech-select"
+                            onchange="applyFilters()"
+                            class="p-2 rounded-xl select-filter"
+                        >
+                            <option value="all">All technologies</option>
+                            <option value="javascript">Javascript</option>
+                            <option value="java">Java</option>
+                            <option value="python">Python</option>
+                            <option value="php">PHP</option>
+                        </select>
+                    </li>
+                    <li class="flex flex-col items-left justify-between gap-2">
+                        <label for="lvl-select" class="filter-label font-dm-sans check-label">LEVEL</label>
+                        <select
+                            name="filter-select"
+                            id="lvl-select"
+                            onchange="applyFilters()"
+                            class="p-2 rounded-xl select-filter"
+                        >
+                            <option value="all">All levels</option>
+                            <option value="easy">Beginner</option>
+                            <option value="medium">Intermediate</option>
+                            <option value="hard">Advanced</option>
+                        </select>
+                    </li>
+                    <li>
+                        <fieldset class="filter-group filter-group--price" aria-label="Filtrer par prix">
+                            <div class="filter-label flex flex-row items-center gap-3">
+                                <h3 class="font-dm-sans check-label">PRICE RANGE</h3>
+                                <output class="price-range-label font-dm-sans text-range" id="price-range-label" for="range-min range-max">0 Ar - 300 000 Ar</output>
+                            </div>
+                            <div class="range-wrap flex flex-col items-center gap-3">
+                                <label for="range-min" class="sr-only h-2">Prix minimum</label>
+                                <input
+                                    type="range"
+                                    class="w-full"
+                                    id="range-min"
+                                    min="0"
+                                    max="300000"
+                                    step="5000"
+                                    value="0"
+                                    aria-label="Prix minimum"
+                                    oninput="syncRanges('min')"
+                                >
+                                <label for="range-max" class="sr-only">Prix maximum</label>
+                                <input
+                                    class="w-full"
+                                    type="range"
+                                    id="range-max"
+                                    min="0"
+                                    max="300000"
+                                    step="5000"
+                                    value="300000"
+                                    aria-label="Prix maximum"
+                                    oninput="syncRanges('max')"
+                                >
+                            </div>
+                        </fieldset>
+                    </li>
+                    <li class="flex flex-col justify-between gap-2">
+                        <h3 class="font-dm-sans check-label">SEARCH</h3>
+                        <input
+                            type="search"
+                            id="kw-input"
+                            placeholder="Keywords..."
+                            oninput="applyFiltersKw()"
+                            class="rounded-lg search-label pl-3 pr-3 pb-0.5 select-filter"
+                        >
+                    </li>
+                    <li>
+                        <button class="clear-all-btn font-dm-sans check-label" onclick="resetFilters()" aria-label="Réinitialiser tous les filtres">CLEAR ALL</button>
+                    </li>
+                </ul>
+            </section>
+            <section class="third-section">
+                <div class="content-wrap">
+                    <p class="results-count font-dm-sans check-label pl-14" id="results-count" aria-live="polite">00 COURSES FOUNDED</p>
+                    <div
+                        class="font-dm-sans check-label pl-14"
+                        id="no-results"
+                        hidden
+                        aria-live="assertive"
+                    >
+                        <p>Aucun résultat pour ces critères.</p>
+                        <p>Modifiez vos filtres pour voir plus de cours.</p>
+                    </div>
+                    <section aria-label="Liste des cours disponibles">
+                        <ul class="cards-grid" id="cards-grid" role="list"></ul>
+                    </section>
+                </div>
+            </section>
+        </main>
+        <footer></footer>
+        <script src="courses.js"></script>
+    </body>
+</html>

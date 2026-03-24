@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap');
+@import "tailwindcss";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Playfair Display', Times, serif;
+    border: red solid 1px !important; 
+}
+
+.font-dm-sans {
+    font-family: 'DM Sans', sans-serif;
+}
+
+.header-initial {
+    color: rgb(231, 231, 231);
+    border-left: white solid 2.5px;
+    padding-left: 8px;
+    font-size: 110%;
+    font-weight: 600;
+}
+
+.check-label {
+    color: #b2b2b2;
+    letter-spacing: 1.2px;
+    font-size: 55%;
+    font-weight: 800;
+}
+
+.header-name {
+    color: rgb(231, 231, 231);
+    font-style: italic;
+    font-size: 110%;
+    font-weight: 400;
+}
+
+.header-subtitle {
+    color: rgba(255, 255, 255, 0.668);
+    line-height: 0.1;
+    padding-left: 10%;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.select-filter {
+    border: 1px rgba(188, 188, 188, 0.544) solid;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.947);
+    font-weight: 500;
+    font-size: 9.5px;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 1px;
+    padding-bottom: 3px !important;
+}
+
+.search-input {
+    background: transparent;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    color: #ececec;
+    outline: none;
+    font-size: small;
+}
+
+.search-label::placeholder {
+    font-family: 'DM Sans', sans-serif;
+    font-size: small;
+}
+
+.search-input::placeholder {
+    color: rgba(255, 255, 255, 0.607);
+    font-family: 'DM Sans', sans-serif;
+    font-size: small;
+}
+
+.learning-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #b2b2b2;
+    letter-spacing: 1px;
+    font-family: 'DM Sans', sans-serif;
+    width: fit-content;
+    font-size: 60%;
+    font-weight: 600;
+}
+
+.learning-label::before,
+.learning-label::after {
+    content: "";
+    width: 35px;
+    height: 2px;
+    background-color: #a33;
+}
+
+.course-title-italic {
+    font-size: 220%;
+    color: #b91c1c;
+    font-style: italic;
+}
+
+
+
+.lang-checkbox {
+    position: absolute;
+    opacity: 0;
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+    accent-color: #2563eb;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 1.2rem;
+    flex-shrink: 0;
+}
+
+.filter-group--price {
+    flex: 1;
+    min-width: 180px;
+}
+
+.price-range-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--red);
+    white-space: nowrap;
+}
+
+select option {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 100%;
+}
+
+select {
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 70% !important;
+    font-weight: 500 !important;
+    outline: none;
+}
+
+input[type="range"] {
+    accent-color: #b91c1c;
+    height: 6px;
+}
+
+.text-range {
+    color: #b91c1c;
+    font-size: 60%;
+    font-weight: 600;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    padding: 2rem 5rem;
+    list-style: none;
+}
+
+.service-card {
+    border-radius: 1rem;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.10);
+    background: white;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.level-badge--easy {
+    background-color: #16a34a;
+}
+
+.level-badge--medium {
+    background-color: #d97706;
+}
+
+.level-badge--hard {
+    background-color: #dc2626;
+}
+
+.hidden-card {
+    display: none !important;
+}
+
+#cart-dropdown {
+    display: none;
+}
+
+#cart-dropdown.open {
+    display: block;
+}
+
+.line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
